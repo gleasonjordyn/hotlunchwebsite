@@ -12,17 +12,15 @@
 <div id="home">
   <header>
     <h1>Hot Lunch Embroidery + Printing</h1>
-    <!-- To make these clickable, wrap the words in a link:
-         <a href="mailto:you@example.com">Request a quote</a> -->
     <p>Next drop 04/2026</p>
-    <p>Request a quote</p>
+    <p><a class="quote-link" href="#quote">Request a quote</a></p>
     <p class="newsletter">Subscribe to our newsletter</p>
   </header>
   <main id="grid"></main>
 </div>
 
 <div id="product" role="dialog" aria-modal="true" aria-labelledby="name" tabindex="-1" hidden>
-  <button id="close" aria-label="Close product"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button id="close" class="close" aria-label="Close product"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div id="stage"><img id="photo" alt=""></div>
   <button id="prev" class="arrow" aria-label="Previous color"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button id="next" class="arrow" aria-label="Next color"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
@@ -35,10 +33,68 @@
       <p aria-live="polite"><span id="color"></span> <span id="count"></span></p>
       <div id="swatches"></div>
     </div>
+    <p id="ask"><a class="quote-link" href="#quote">Request a quote</a></p>
+  </div>
+</div>
+
+<div id="quote" role="dialog" aria-modal="true" aria-labelledby="quote-title" tabindex="-1" hidden>
+  <button id="quote-close" class="close" aria-label="Close form"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+
+  <!-- Netlify finds this form by itself and collects what people send. -->
+  <form id="quote-form" name="quote" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="quote">
+    <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <h2 id="quote-title">Request a quote</h2>
+
+    <label for="q-product">What product do you want?</label>
+    <select id="q-product" name="product" required></select>
+
+    <label for="q-color">What color?</label>
+    <select id="q-color" name="color" required></select>
+
+    <label for="q-quantity">How many?</label>
+    <input id="q-quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required>
+
+    <fieldset>
+      <legend>Do you have a logo?</legend>
+      <label class="choice"><input type="radio" name="has-logo" value="Yes" required> Yes</label>
+      <label class="choice"><input type="radio" name="has-logo" value="No"> No</label>
+    </fieldset>
+    <div id="logo-upload" hidden>
+      <label for="q-logo">Upload your logo</label>
+      <input id="q-logo" name="logo" type="file" accept="image/*,.pdf,.ai,.eps,.svg,.psd,.dst" aria-describedby="logo-note" disabled>
+      <p id="logo-note" class="note">One file, up to 7 MB.</p>
+    </div>
+
+    <label for="q-date">When do you need these by?</label>
+    <input id="q-date" name="needed-by" type="date" required>
+    <label class="choice"><input id="q-no-deadline" name="no-deadline" type="checkbox" value="Yes"> No deadline</label>
+
+    <label for="q-notes">Anything else we should know?</label>
+    <textarea id="q-notes" name="notes" rows="4"></textarea>
+
+    <label for="q-name">Your name</label>
+    <input id="q-name" name="name" autocomplete="name" required>
+
+    <label for="q-email">Your email</label>
+    <input id="q-email" name="email" type="email" autocomplete="email" required>
+
+    <p class="terms">You will be charged an additional $5–25 for setup, depending on how complicated your designs are. We will get you a quote within 24 hours of receiving your inquiry.</p>
+    <label class="choice"><input name="setup-fee-accepted" type="checkbox" value="Yes" required> I understand</label>
+
+    <button id="q-send" class="send">Send request</button>
+    <p id="q-error" role="alert"></p>
+  </form>
+
+  <div id="quote-sent" tabindex="-1" hidden>
+    <h2>Request received</h2>
+    <p>Thank you. We will email you a quote within 24 hours.</p>
+    <button id="quote-done" class="send">Back to products</button>
   </div>
 </div>
 
 <script src="products.js"></script>
 <script src="app.js"></script>
+<script src="quote.js"></script>
 </body>
 </html>

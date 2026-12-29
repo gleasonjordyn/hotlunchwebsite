@@ -4,7 +4,6 @@ const products = window.PRODUCTS;
 const photo = $("photo");
 let product = null; // the open product, or null on the landing page
 let index = 0;      // which of its colors is showing
-let openedHere = false; // true when the product was opened from the grid
 
 const file = (p, name) => `images/${p.id}/${name}.webp`;
 const priceText = (p) => (p.price ? `Starting at $${Number(p.price).toFixed(2)}` : "");
@@ -25,8 +24,7 @@ for (const p of products) {
   price.textContent = priceText(p);
   card.append(img, name, price);
   card.onclick = () => {
-    openedHere = true;
-    history.pushState(null, "", "#" + p.id);
+    history.pushState({ inside: true }, "", "#" + p.id);
     morph(card, () => open(p, 0));
   };
   $("grid").append(card);
@@ -73,7 +71,7 @@ function show(i) {
   [...$("swatches").children].forEach((b, k) => b.setAttribute("aria-pressed", k === index));
   const row = $("swatches"), dot = row.children[index];
   row.scrollLeft = dot.offsetLeft - row.offsetLeft - (row.clientWidth - dot.offsetWidth) / 2;
-  history.replaceState(null, "", "#" + p.id + (index ? "--" + c.id : ""));
+  history.replaceState(history.state, "", "#" + p.id + (index ? "--" + c.id : ""));
 
   // Keep the current photo up until the next one has loaded, so nothing flashes.
   const img = new Image();
@@ -92,7 +90,6 @@ function show(i) {
 function close() {
   const card = product && cardFor(product);
   product = null;
-  openedHere = false;
   $("product").hidden = true;
   $("home").inert = false;
   document.body.classList.remove("open");
@@ -101,7 +98,7 @@ function close() {
 }
 
 function leave() {
-  if (openedHere) return history.back(); // the address change closes it
+  if (history.state?.inside) return history.back(); // the address change closes it
   history.replaceState(null, "", location.pathname + location.search);
   route();
 }
@@ -124,6 +121,11 @@ function morph(card, change) {
 // Addresses look like #mesh-polo or #mesh-polo--red, so any color can be linked to.
 function route() {
   const [id, color] = location.hash.slice(1).split("--");
+  if (id === "quote") {
+    if (product) close();
+    return openQuote();
+  }
+  closeQuote();
   const p = products.find((x) => x.id === id);
   if (!p) return product && morph(cardFor(product), close);
   const i = Math.max(0, p.colors.findIndex((c) => c.id === color));
@@ -152,5 +154,3 @@ $("stage").onpointerup = (e) => {
   startX = null;
   show(index + (moved > 40 ? -1 : 1));
 };
-
-route();

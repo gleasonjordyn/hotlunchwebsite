@@ -31,7 +31,7 @@ PRODUCTS = [
     ("CH00", "Cropped hoodie", "25", "bone"),
     ("CSL00", "Cropped box tee", "12", "vintage-white"),
     ("MHD00", "Midweight hoodie", "20", "bone"),
-    ("HD02", "Boulevard hoodie", "", "bone"),
+    ("HD02", "Boulevard hoodie", "25", "bone"),
     ("CN00 Pigment", "Pigment dyed crewneck", "40", "pigment-ivory"),
     ("PT00 Pigment", "Pigment dyed pant", "30", "pigment-sandstone"),
     ("TT02", "Zipper tote", "12", "natural-black"),
@@ -43,8 +43,8 @@ PRODUCTS = [
     ("CT00", "Cropped tee", "12", "heather-olive"),
     ("ZP00", "Zip up hoodie", "25", "army-heather"),
     ("WP00", "Women's polo", "12", "forest-green"),
-    ("MH00", "Mesh hat", "", "midnight-blue"),
-    ("TT01", "Canvas tote", "", "navy"),
+    ("MH00", "Mesh hat", "15", "midnight-blue"),
+    ("TT01", "Canvas tote", "12", "navy"),
 ]
 
 rows = {r["File"]: r for r in csv.DictReader(open(OPTIONS / "Color list.csv", encoding="utf-8-sig")) if r["File"]}

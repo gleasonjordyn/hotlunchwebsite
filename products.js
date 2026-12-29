@@ -290,7 +290,7 @@ window.PRODUCTS = [
     ],
   },
   {
-    id: "boulevard-hoodie", name: "Boulevard hoodie", price: "", size: [725, 1036],
+    id: "boulevard-hoodie", name: "Boulevard hoodie", price: "25", size: [725, 1036],
     colors: [
       { id: "bone", name: "Bone", hex: ["#eae7e3"] },
       { id: "black", name: "Black", hex: ["#282829"] },
@@ -491,7 +491,7 @@ window.PRODUCTS = [
     ],
   },
   {
-    id: "mesh-hat", name: "Mesh hat", price: "", size: [672, 600],
+    id: "mesh-hat", name: "Mesh hat", price: "15", size: [672, 600],
     colors: [
       { id: "midnight-blue", name: "Midnight Blue", hex: ["#3d5062"] },
       { id: "black", name: "Black", hex: ["#292e2e"] },
@@ -508,7 +508,7 @@ window.PRODUCTS = [
     ],
   },
   {
-    id: "canvas-tote", name: "Canvas tote", price: "", size: [554, 1016],
+    id: "canvas-tote", name: "Canvas tote", price: "12", size: [554, 1016],
     colors: [
       { id: "navy", name: "Navy", hex: ["#2e3444"] },
       { id: "black", name: "Black", hex: ["#21201c"] },
