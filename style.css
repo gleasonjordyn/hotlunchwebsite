@@ -1,0 +1,79 @@
+@font-face { font-family: Geist; src: url(fonts/geist-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Branding starts here: colors, fonts and page margin. */
+:root {
+  --background: #fff; /* the photos have a white background */
+  --text: #000;
+  --muted: #595959;
+  --line: #d4d4d4;
+  --body-font: Geist, system-ui, sans-serif;
+  --label-font: "Geist Mono", ui-monospace, monospace;
+  --margin: 25px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--background); color: var(--text); font: 13px/1.4 var(--body-font); }
+body.open { overflow: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 1.5px solid var(--text); outline-offset: 3px; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; display: block; }
+
+/* Landing page */
+header { position: relative; padding: 16px var(--margin) 0; font-size: 18px; line-height: 1.25; }
+h1 { font-size: inherit; font-weight: 400; }
+.newsletter { position: absolute; top: 16px; left: 52%; }
+#grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 72px 25px; padding: 48px var(--margin) 96px; }
+.card { text-align: left; align-self: start; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; margin-bottom: 8px; }
+.card strong, h2 { display: block; font: 600 12.5px/1.4 var(--label-font); text-transform: uppercase; }
+.card span, #price { color: var(--muted); }
+
+/* Full-screen product */
+#product { position: fixed; inset: 0; z-index: 1; background: var(--background); display: grid; grid-template-rows: minmax(0, 1fr) auto; outline: 0; }
+#stage { min-height: 0; padding: 24px 88px 8px; cursor: pointer; touch-action: pan-y pinch-zoom; }
+#photo { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+#close, .arrow { position: absolute; z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; }
+#close { top: 12px; left: 12px; }
+.arrow { top: 50%; margin-top: -64px; }
+#prev { left: 12px; }
+#next { right: 12px; }
+#info { display: grid; grid-template-columns: 1fr minmax(0, 620px) 1fr; align-items: end; gap: 25px; padding: 12px var(--margin) 22px; }
+#options { text-align: center; }
+#options p { margin-bottom: 8px; }
+#count { color: var(--muted); margin-left: 6px; }
+#swatches { display: flex; flex-wrap: wrap; justify-content: center; }
+.swatch { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.swatch i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .16); }
+.swatch[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--text); }
+.swatch:focus-visible { outline-offset: 0; }
+
+@media (max-width: 1000px) { #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 20px; } }
+@media (max-width: 700px) {
+  :root { --margin: 16px; }
+  header { font-size: 15px; }
+  .newsletter { position: static; }
+  #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 14px; padding-top: 32px; }
+  .card strong { font-size: 10.5px; }
+  .card span { font-size: 11.5px; }
+  #stage { padding: 60px 12px 8px; }
+  .arrow { top: auto; bottom: 84px; margin: 0; }
+  #prev { left: 4px; }
+  #next { right: 4px; }
+  #info { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 16px; text-align: center; }
+  #options p { padding: 0 48px; margin-bottom: 6px; }
+  /* one row that scrolls sideways, with finger-sized targets */
+  #swatches { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; margin: 0 calc(var(--margin) * -1); padding: 0 var(--margin); scrollbar-width: none; }
+  #swatches::-webkit-scrollbar { display: none; }
+  .swatch { width: 44px; height: 44px; }
+  .swatch i { width: 26px; height: 26px; }
+}
+@media (max-height: 480px) and (min-width: 701px) { #stage { padding-top: 8px; } #info { padding-bottom: 10px; } }
+
+/* The photo grows out of the grid when a product opens. */
+::view-transition-group(photo) { animation-duration: .35s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

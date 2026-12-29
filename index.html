@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Lunch Embroidery + Printing</title>
+<meta name="description" content="Blanks for custom embroidery and printing.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="home">
+  <header>
+    <h1>Hot Lunch Embroidery + Printing</h1>
+    <!-- To make these clickable, wrap the words in a link:
+         <a href="mailto:you@example.com">Request a quote</a> -->
+    <p>Next drop 04/2026</p>
+    <p>Request a quote</p>
+    <p class="newsletter">Subscribe to our newsletter</p>
+  </header>
+  <main id="grid"></main>
+</div>
+
+<div id="product" role="dialog" aria-modal="true" aria-labelledby="name" tabindex="-1" hidden>
+  <button id="close" aria-label="Close product"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div id="stage"><img id="photo" alt=""></div>
+  <button id="prev" class="arrow" aria-label="Previous color"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button id="next" class="arrow" aria-label="Next color"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div id="info">
+    <div>
+      <h2 id="name"></h2>
+      <p id="price"></p>
+    </div>
+    <div id="options">
+      <p aria-live="polite"><span id="color"></span> <span id="count"></span></p>
+      <div id="swatches"></div>
+    </div>
+  </div>
+</div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
