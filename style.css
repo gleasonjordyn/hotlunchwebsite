@@ -49,7 +49,7 @@ header .quote-link { margin-top: 12px; }
 #info { display: grid; grid-template-columns: 1fr minmax(0, 620px) 1fr; align-items: end; gap: 25px; padding: 12px var(--margin) 22px; }
 #options { text-align: center; }
 #options p { margin-bottom: 8px; }
-#ask { text-align: right; }
+#ask { position: absolute; z-index: 1; top: 16px; right: var(--margin); }
 #count { color: var(--muted); margin-left: 6px; }
 #swatches { display: flex; flex-wrap: wrap; justify-content: center; }
 .swatch { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
@@ -92,11 +92,10 @@ fieldset { border: 0; padding: 0; min-width: 0; }
   .card strong { font-size: 10.5px; }
   .card span { font-size: 11.5px; }
   #stage { padding: 60px 12px 8px; }
-  .arrow { top: auto; bottom: 142px; margin: 0; }
+  .arrow { top: auto; bottom: 136px; margin: 0; }
   #prev { left: 4px; }
   #next { right: 4px; }
-  #info { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 16px; text-align: center; }
-  #ask { text-align: center; }
+  #info { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 64px; /* room for Netlify's badge */ text-align: center; }
   #quote .close { position: absolute; top: 4px; left: 4px; }
   #quote-form { padding-top: 64px; }
   #options p { padding: 0 48px; margin-bottom: 6px; }
